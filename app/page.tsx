@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { MenuCard } from "@/components/MenuCard";
 import { Navbar } from "@/components/Navbar";
+import { WhatsAppFloating } from "@/components/WhatsAppFloating";
 import { createWhatsAppLink } from "@/lib/constants";
 
 const menuItems = [
@@ -279,6 +280,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <WhatsAppFloating />
     </div>
   );
 }
