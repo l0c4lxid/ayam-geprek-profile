@@ -47,7 +47,12 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  const classes = cn(baseStyles, sizeStyles[size], variantStyles[variant], className);
+  const classes = cn(
+    baseStyles,
+    sizeStyles[size],
+    variantStyles[variant],
+    className
+  );
 
   if ("href" in props && props.href) {
     const { href, target, rel, ...rest } = props;
@@ -62,6 +67,6 @@ export function Button({
     );
   }
 
-  const { type = "button", ...rest } = props;
+  const { type = "button", ...rest } = props as NativeButtonProps;
   return <button type={type} className={classes} {...rest} />;
 }
