@@ -14,7 +14,7 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold text-ink">Alamat</h4>
           <p className="mt-3 text-sm text-muted">
-            Jl. Merdeka No. 123, Jakarta
+            Jl. Malioboro No. 123, Yogyakarta
           </p>
         </div>
         <div>
@@ -30,7 +30,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-200/70 py-6 text-center text-xs text-muted">
-        Copyright 2024 Ayam Geprek. All rights reserved.
+        Copyright {new Date().getFullYear()} Ayam Geprek. All rights reserved.
       </div>
     </footer>
   );
