@@ -1,0 +1,5 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="96" height="96" rx="20" fill="#FEE2E2"/>
+  <circle cx="48" cy="40" r="18" fill="#E11D48" opacity="0.18"/>
+  <text x="50%" y="62" text-anchor="middle" font-size="28" font-family="Poppins, Arial, sans-serif" fill="#E11D48">D</text>
+</svg>

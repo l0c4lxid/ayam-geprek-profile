@@ -67,16 +67,19 @@ const testimonials = [
     name: "Dinda",
     quote: "Pedasnya nampol, ayamnya tetap juicy. Langganan tiap minggu!",
     rating: 5,
+    image: "/images/testimonial-dinda.svg",
   },
   {
     name: "Rafi",
     quote: "Sambalnya fresh banget, cocok buat makan bareng teman kantor.",
     rating: 5,
+    image: "/images/testimonial-rafi.svg",
   },
   {
     name: "Maya",
     quote: "Porsinya pas dan cepat banget sampai. Recommended!",
     rating: 4,
+    image: "/images/testimonial-maya.svg",
   },
 ];
 
@@ -229,24 +232,35 @@ export default function Home() {
                   key={testimonial.name}
                   className="flex h-full flex-col rounded-xl bg-white p-6 shadow-md"
                 >
-                  <div className="flex items-center gap-1 text-secondary">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star
-                        key={`${testimonial.name}-star-${index}`}
-                        className={`h-4 w-4 ${
-                          index < testimonial.rating
-                            ? "fill-current"
-                            : "text-slate-200"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    ))}
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={testimonial.image}
+                      alt={`Foto ${testimonial.name}`}
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 rounded-xl object-cover"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-ink">
+                        {testimonial.name}
+                      </p>
+                      <div className="mt-1 flex items-center gap-1 text-secondary">
+                        {Array.from({ length: 5 }).map((_, index) => (
+                          <Star
+                            key={`${testimonial.name}-star-${index}`}
+                            className={`h-4 w-4 ${
+                              index < testimonial.rating
+                                ? "fill-current"
+                                : "text-slate-200"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                   <p className="mt-4 text-sm text-muted">
                     "{testimonial.quote}"
-                  </p>
-                  <p className="mt-6 text-sm font-semibold text-ink">
-                    {testimonial.name}
                   </p>
                 </div>
               ))}
