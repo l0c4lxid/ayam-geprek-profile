@@ -1,5 +1,17 @@
 import Image from "next/image";
-import { BadgeDollarSign, Clock, Flame, Leaf, Star } from "lucide-react";
+import {
+  BadgeDollarSign,
+  Clock,
+  Flame,
+  Info,
+  Leaf,
+  MessageCircle,
+  MessageSquare,
+  Quote,
+  Sparkles,
+  Star,
+  UtensilsCrossed,
+} from "lucide-react";
 
 import { Button } from "@/components/Button";
 import { FadeIn } from "@/components/FadeIn";
@@ -95,7 +107,8 @@ export default function Home() {
         >
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <FadeIn className="lg:pr-6">
-              <span className="inline-flex items-center rounded-xl bg-white px-3 py-1 text-xs font-semibold text-primary shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1 text-xs font-semibold text-primary shadow-sm">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Ayam geprek favorit warga
               </span>
               <h1 className="mt-4 text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl">
@@ -107,6 +120,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button href="#menu" variant="outline" size="lg">
+                  <UtensilsCrossed className="h-5 w-5" aria-hidden="true" />
                   Lihat Menu
                 </Button>
                 <Button
@@ -115,6 +129,7 @@ export default function Home() {
                   )}
                   size="lg"
                 >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   Pesan via WhatsApp
                 </Button>
               </div>
@@ -153,7 +168,8 @@ export default function Home() {
         <section id="menu" className="scroll-mt-24 py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <FadeIn className="flex flex-col gap-3 text-center md:text-left">
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+              <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide text-primary md:justify-start">
+                <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
                 Menu
               </p>
               <h2 className="text-3xl font-semibold text-ink sm:text-4xl">
@@ -180,7 +196,8 @@ export default function Home() {
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <FadeIn className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+              <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide text-primary md:justify-start">
+                <Info className="h-4 w-4" aria-hidden="true" />
                 Tentang
               </p>
               <h2 className="mt-2 text-3xl font-semibold text-ink sm:text-4xl">
@@ -222,7 +239,8 @@ export default function Home() {
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <FadeIn className="flex flex-col gap-3 text-center md:text-left">
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+              <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide text-primary md:justify-start">
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 Testimoni
               </p>
               <h2 className="text-3xl font-semibold text-ink sm:text-4xl">
@@ -263,8 +281,12 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <p className="mt-4 text-sm text-muted">
-                      "{testimonial.quote}"
+                    <p className="mt-4 flex gap-2 text-sm text-muted">
+                      <Quote
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary/70"
+                        aria-hidden="true"
+                      />
+                      <span>"{testimonial.quote}"</span>
                     </p>
                   </div>
                 </FadeIn>
@@ -278,13 +300,18 @@ export default function Home() {
             <FadeIn>
               <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary px-6 py-10 text-white shadow-lg md:flex-row md:items-center md:px-12 md:py-14">
                 <div className="max-w-xl">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  </div>
                   <h2 className="text-3xl font-semibold">
                     Siap pesan ayam geprek hari ini?
                   </h2>
-                  <p className="mt-3 text-white/80">
-                    Tinggal klik tombol, pesan langsung via WhatsApp dan kami
-                    proses dengan cepat.
-                  </p>
+                </div>
+                <p className="mt-3 text-white/80">
+                  Tinggal klik tombol, pesan langsung via WhatsApp dan kami
+                  proses dengan cepat.
+                </p>
                 </div>
                 <Button
                   href={createWhatsAppLink(
@@ -293,6 +320,7 @@ export default function Home() {
                   variant="secondary"
                   size="lg"
                 >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   Pesan Sekarang
                 </Button>
               </div>

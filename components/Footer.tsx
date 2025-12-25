@@ -1,3 +1,5 @@
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+
 export function Footer() {
   return (
     <footer
@@ -13,20 +15,28 @@ export function Footer() {
         </div>
         <div>
           <h4 className="text-sm font-semibold text-ink">Alamat</h4>
-          <p className="mt-3 text-sm text-muted">
-            Jl. Malioboro No. 123, Yogyakarta
-          </p>
+          <div className="mt-3 flex items-start gap-2 text-sm text-muted">
+            <MapPin className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Jl. Malioboro No. 123, Yogyakarta</span>
+          </div>
         </div>
         <div>
           <h4 className="text-sm font-semibold text-ink">Jam Buka</h4>
-          <p className="mt-3 text-sm text-muted">
-            Setiap hari 10:00 - 22:00
-          </p>
+          <div className="mt-3 flex items-start gap-2 text-sm text-muted">
+            <Clock className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Setiap hari 10:00 - 22:00</span>
+          </div>
         </div>
         <div>
           <h4 className="text-sm font-semibold text-ink">Kontak</h4>
-          <p className="mt-3 text-sm text-muted">WhatsApp: +62 812 3456 7890</p>
-          <p className="mt-2 text-sm text-muted">Email: halo@ayamgeprek.id</p>
+          <div className="mt-3 flex items-start gap-2 text-sm text-muted">
+            <Phone className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
+            <span>WhatsApp: +62 812 3456 7890</span>
+          </div>
+          <div className="mt-2 flex items-start gap-2 text-sm text-muted">
+            <Mail className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Email: halo@ayamgeprek.id</span>
+          </div>
         </div>
       </div>
       <div className="border-t border-slate-200/70 py-6 text-center text-xs text-muted">
