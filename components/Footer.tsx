@@ -1,0 +1,37 @@
+export function Footer() {
+  return (
+    <footer
+      id="kontak"
+      className="scroll-mt-24 border-t border-slate-200 bg-white"
+    >
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div>
+          <h3 className="text-lg font-semibold text-ink">Ayam Geprek</h3>
+          <p className="mt-3 text-sm text-muted">
+            Ayam geprek pedas dengan sambal segar, siap temani hari kamu.
+          </p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold text-ink">Alamat</h4>
+          <p className="mt-3 text-sm text-muted">
+            Jl. Merdeka No. 123, Jakarta
+          </p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold text-ink">Jam Buka</h4>
+          <p className="mt-3 text-sm text-muted">
+            Setiap hari 10:00 - 22:00
+          </p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold text-ink">Kontak</h4>
+          <p className="mt-3 text-sm text-muted">WhatsApp: +62 812 3456 7890</p>
+          <p className="mt-2 text-sm text-muted">Email: halo@ayamgeprek.id</p>
+        </div>
+      </div>
+      <div className="border-t border-slate-200/70 py-6 text-center text-xs text-muted">
+        Copyright 2024 Ayam Geprek. All rights reserved.
+      </div>
+    </footer>
+  );
+}

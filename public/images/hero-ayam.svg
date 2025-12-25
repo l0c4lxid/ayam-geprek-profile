@@ -1,0 +1,9 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" rx="48" fill="#FFF7ED"/>
+  <circle cx="400" cy="300" r="190" fill="#FACC15"/>
+  <circle cx="340" cy="260" r="70" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="470" cy="330" r="90" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M250 360C300 300 360 300 400 340C430 370 500 380 550 330" stroke="#E11D48" stroke-width="22" stroke-linecap="round"/>
+  <path d="M260 395C320 350 380 350 420 390C450 420 520 430 560 380" stroke="#E11D48" stroke-width="16" stroke-linecap="round" opacity="0.8"/>
+  <text x="50%" y="520" text-anchor="middle" font-size="28" font-family="Poppins, Arial, sans-serif" fill="#1F2937">Ayam Geprek</text>
+</svg>
