@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BadgeDollarSign, Clock, Flame, Leaf, Star } from "lucide-react";
 
 import { Button } from "@/components/Button";
+import { FadeIn } from "@/components/FadeIn";
 import { Footer } from "@/components/Footer";
 import { MenuCard } from "@/components/MenuCard";
 import { Navbar } from "@/components/Navbar";
@@ -93,7 +94,7 @@ export default function Home() {
           className="scroll-mt-24 bg-surface py-16 md:py-24"
         >
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-            <div>
+            <FadeIn className="lg:pr-6">
               <span className="inline-flex items-center rounded-xl bg-white px-3 py-1 text-xs font-semibold text-primary shadow-sm">
                 Ayam geprek favorit warga
               </span>
@@ -127,8 +128,8 @@ export default function Home() {
                   Siap dalam 15 menit
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </FadeIn>
+            <FadeIn className="relative" delay={0.1}>
               <div
                 className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-secondary/40 blur-3xl"
                 aria-hidden="true"
@@ -145,13 +146,13 @@ export default function Home() {
                 priority
                 className="relative w-full rounded-xl shadow-lg"
               />
-            </div>
+            </FadeIn>
           </div>
         </section>
 
         <section id="menu" className="scroll-mt-24 py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-3 text-center md:text-left">
+            <FadeIn className="flex flex-col gap-3 text-center md:text-left">
               <p className="text-sm font-semibold uppercase tracking-wide text-primary">
                 Menu
               </p>
@@ -162,10 +163,12 @@ export default function Home() {
                 Pilih menu yang paling pas buat seleramu, dari original sampai
                 topping creamy.
               </p>
-            </div>
+            </FadeIn>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {menuItems.map((item) => (
-                <MenuCard key={item.name} {...item} />
+              {menuItems.map((item, index) => (
+                <FadeIn key={item.name} delay={index * 0.05} className="h-full">
+                  <MenuCard {...item} />
+                </FadeIn>
               ))}
             </div>
           </div>
@@ -176,7 +179,7 @@ export default function Home() {
           className="scroll-mt-24 bg-surface py-16 md:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
+            <FadeIn className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-wide text-primary">
                 Tentang
               </p>
@@ -188,25 +191,28 @@ export default function Home() {
                 diulek setiap hari. Rasakan pengalaman makan geprek yang modern
                 dan tetap autentik.
               </p>
-            </div>
+            </FadeIn>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {features.map((feature) => {
+              {features.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <div
+                  <FadeIn
                     key={feature.title}
-                    className="rounded-xl bg-white p-6 shadow-md"
+                    delay={index * 0.05}
+                    className="h-full"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    <div className="rounded-xl bg-white p-6 shadow-md">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-4 text-lg font-semibold text-ink">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-muted">
+                        {feature.description}
+                      </p>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-ink">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted">
-                      {feature.description}
-                    </p>
-                  </div>
+                  </FadeIn>
                 );
               })}
             </div>
@@ -215,7 +221,7 @@ export default function Home() {
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-3 text-center md:text-left">
+            <FadeIn className="flex flex-col gap-3 text-center md:text-left">
               <p className="text-sm font-semibold uppercase tracking-wide text-primary">
                 Testimoni
               </p>
@@ -225,44 +231,43 @@ export default function Home() {
               <p className="text-muted">
                 Banyak pelanggan puas dengan rasa dan pelayanan kami.
               </p>
-            </div>
+            </FadeIn>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {testimonials.map((testimonial) => (
-                <div
-                  key={testimonial.name}
-                  className="flex h-full flex-col rounded-xl bg-white p-6 shadow-md"
-                >
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src={testimonial.image}
-                      alt={`Foto ${testimonial.name}`}
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 rounded-xl object-cover"
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-ink">
-                        {testimonial.name}
-                      </p>
-                      <div className="mt-1 flex items-center gap-1 text-secondary">
-                        {Array.from({ length: 5 }).map((_, index) => (
-                          <Star
-                            key={`${testimonial.name}-star-${index}`}
-                            className={`h-4 w-4 ${
-                              index < testimonial.rating
-                                ? "fill-current"
-                                : "text-slate-200"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        ))}
+              {testimonials.map((testimonial, index) => (
+                <FadeIn key={testimonial.name} delay={index * 0.05}>
+                  <div className="flex h-full flex-col rounded-xl bg-white p-6 shadow-md">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src={testimonial.image}
+                        alt={`Foto ${testimonial.name}`}
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 rounded-xl object-cover"
+                      />
+                      <div>
+                        <p className="text-sm font-semibold text-ink">
+                          {testimonial.name}
+                        </p>
+                        <div className="mt-1 flex items-center gap-1 text-secondary">
+                          {Array.from({ length: 5 }).map((_, index) => (
+                            <Star
+                              key={`${testimonial.name}-star-${index}`}
+                              className={`h-4 w-4 ${
+                                index < testimonial.rating
+                                  ? "fill-current"
+                                  : "text-slate-200"
+                              }`}
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
+                    <p className="mt-4 text-sm text-muted">
+                      "{testimonial.quote}"
+                    </p>
                   </div>
-                  <p className="mt-4 text-sm text-muted">
-                    "{testimonial.quote}"
-                  </p>
-                </div>
+                </FadeIn>
               ))}
             </div>
           </div>
@@ -270,26 +275,28 @@ export default function Home() {
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary px-6 py-10 text-white shadow-lg md:flex-row md:items-center md:px-12 md:py-14">
-              <div className="max-w-xl">
-                <h2 className="text-3xl font-semibold">
-                  Siap pesan ayam geprek hari ini?
-                </h2>
-                <p className="mt-3 text-white/80">
-                  Tinggal klik tombol, pesan langsung via WhatsApp dan kami
-                  proses dengan cepat.
-                </p>
+            <FadeIn>
+              <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary px-6 py-10 text-white shadow-lg md:flex-row md:items-center md:px-12 md:py-14">
+                <div className="max-w-xl">
+                  <h2 className="text-3xl font-semibold">
+                    Siap pesan ayam geprek hari ini?
+                  </h2>
+                  <p className="mt-3 text-white/80">
+                    Tinggal klik tombol, pesan langsung via WhatsApp dan kami
+                    proses dengan cepat.
+                  </p>
+                </div>
+                <Button
+                  href={createWhatsAppLink(
+                    "Halo, saya mau pesan Ayam Geprek untuk hari ini."
+                  )}
+                  variant="secondary"
+                  size="lg"
+                >
+                  Pesan Sekarang
+                </Button>
               </div>
-              <Button
-                href={createWhatsAppLink(
-                  "Halo, saya mau pesan Ayam Geprek untuk hari ini."
-                )}
-                variant="secondary"
-                size="lg"
-              >
-                Pesan Sekarang
-              </Button>
-            </div>
+            </FadeIn>
           </div>
         </section>
       </main>
